@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: hushkeep
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    numInstances: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: PORT
+        value: "8068"
+      - key: DATA_DIR
+        # Keep the existing directory so stored uploads remain available.
+        value: /var/data/filelocker
+      - key: TRUST_PROXY
+        value: "1"
+    disk:
+      name: hushkeep
+      mountPath: /var/data
+      sizeGB: 5
